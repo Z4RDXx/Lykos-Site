@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B0B0D">
+  <title>LYKOS — Soluções digitais sob medida para o seu negócio crescer</title>
+  <meta name="description" content="A Lykos cria sites, cardápios online, automações e sistemas sob medida para pequenos e médios negócios venderem mais e perderem menos tempo.">
+  <link rel="icon" type="image/jpeg" href="assets/Lykos2.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Topo: voltar (no questionário) · logo centrada · idiomas -->
+  <header class="topbar">
+    <div class="topbar__side topbar__side--left">
+      <button class="back-btn" id="back-btn" type="button" hidden>
+        <span aria-hidden="true">←</span> <span id="back-label">Voltar</span>
+      </button>
+    </div>
+
+    <a class="brand" href="#" id="brand" aria-label="Lykos — início">
+      <img src="assets/Lykos2.jpeg" alt="" class="brand__logo" width="54" height="54">
+      <span class="brand__text">
+        <span class="brand__name">LYKOS</span>
+        <span class="brand__tag" id="brand-tag">soluções digitais</span>
+      </span>
+    </a>
+
+    <div class="topbar__side topbar__side--right">
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button class="lang__btn is-active" type="button" data-lang="pt" aria-label="Português" aria-pressed="true">🇧🇷</button>
+        <button class="lang__btn" type="button" data-lang="en" aria-label="English" aria-pressed="false">🇺🇸</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= TELA INICIAL ================= -->
+    <section class="hero" id="hero">
+      <img class="hero__emblem" src="assets/Lykos2.jpeg" alt="Brasão da Lykos" width="230" height="230">
+      <h1 class="hero__title" id="hero-title"></h1>
+      <p class="hero__subtitle" id="hero-subtitle"></p>
+      <button class="btn-cta" id="start-btn" type="button"></button>
+
+      <p class="proof__line" id="proof-line"></p>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track" id="marquee-track"></div>
+      </div>
+      <a class="scroll-cue" href="#solucoes" aria-label="Rolar para baixo"><span></span></a>
+    </section>
+
+    <!-- Seções com rolagem vertical -->
+    <div id="sections"></div>
+
+    <!-- ================= QUESTIONÁRIO ================= -->
+    <section class="quiz" id="quiz" hidden>
+      <p class="quiz__slogan" id="quiz-slogan"></p>
+
+      <div class="progress">
+        <div class="progress__meta">
+          <span id="progress-label"></span>
+          <span class="progress__pct" id="progress-pct"></span>
+        </div>
+        <div class="progress__bar"><div class="progress__fill" id="progress-fill"></div></div>
+        <div class="progress__dots" id="progress-dots" aria-hidden="true"></div>
+      </div>
+
+      <div class="quiz__body" id="quiz-body"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Lykos. <span id="footer-rights"></span>
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

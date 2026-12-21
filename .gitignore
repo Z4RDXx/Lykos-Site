@@ -1,0 +1,23 @@
+# Sistema operacional (Linux / Windows / macOS)
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+
+# VS Code e editores
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs e arquivos temporários
+*.log
+*.tmp
+*.bak
+
+# Variáveis de ambiente / segredos (caso use no futuro)
+.env
+.env.*
+
+# Dependências (caso adicione Node/npm depois)
+node_modules/
