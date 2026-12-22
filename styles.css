@@ -13,7 +13,7 @@
   --gold-dark: #1E5FA3;
   --gold: #318CE7;
   --gold-light: #6CB4EE;
-  --wine: #192944;
+  /*--wine: #192944;*/
   --gradient: linear-gradient(135deg, #FCD34D 0%, #F5B51B 55%, #D99B0C 100%);
   --silver-grad: linear-gradient(180deg, #FFFFFF 0%, #E8EAED 38%, #A4A9B2 100%);
   --line: rgba(232, 234, 237, 0.12);
@@ -673,7 +673,7 @@ main { flex: 1; display: flex; flex-direction: column; }
   text-align: left;
   font-size: 1.08rem;
   font-weight: 500;
-  color: var (var(--text));
+  color: var(--text);
   background: var(--panel-2);
   border: 1px solid var(--line);
   border-radius: 16px;
@@ -683,6 +683,7 @@ main { flex: 1; display: flex; flex-direction: column; }
 .row-option:hover, .row-option.is-picked {
   background: #262019;
   border-color: rgba(201, 162, 75, 0.55);
+  color: #FFFFFF;
   transform: translateX(6px);
 }
 
@@ -845,7 +846,7 @@ main { flex: 1; display: flex; flex-direction: column; }
   height: 54px;
   border: 0;
   background: transparent;
-  color: var(--text) ;
+  color: var(--text);
   font-weight: 400;
 }
 .input-wrap input:focus { outline: none; }
@@ -862,15 +863,15 @@ main { flex: 1; display: flex; flex-direction: column; }
 }
 .field textarea {
   padding: 16px 18px;
-  background:var (var(--panel-2));
+  background:var(--panel-2);
   border: 1px solid var(--line);
   border-radius: 14px;
-  color: #fff;
+  color: var(--text);
   font-weight: 400;
   resize: vertical;
   min-height: 120px;
   transition: border-color 0.3s, box-shadow 0.3s;
-}
+}  
 .field textarea:focus {
   outline: none;
   border-color: rgba(201, 162, 75, 0.55);
@@ -905,11 +906,11 @@ main { flex: 1; display: flex; flex-direction: column; }
   align-items: center;
   justify-content: space-between;
   padding: 0 18px;
-  background: var (var(--panel-2));
+  background: var(--panel-2);
   border: 1px solid var(--line);
   border-radius: 14px;
   font-weight: 400;
-  color: var (var(--text));
+  color: var(--text);
   cursor: pointer;
   transition: border-color 0.3s;
 }
