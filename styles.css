@@ -3,30 +3,45 @@
    ========================================================= */
 
 :root {
-  --bg: #0F172A;
-  --panel: rgba(232, 234, 237, 0.04);
-  --panel-2: #1E293B;
-  --text: #E8EAED;
-  --muted: #B2B6BE;
-  --dim: #9BA0AA;          /* Contraste corrigido para >= 4.5:1 */
-  --gold-dark: #B8913F;    /* Ouro original (usado no .quiz) */
-  --gold: #C9A24B;
-  --gold-light: #E4C77A;
-  --wine: #8C1D2F;
-  --gradient: linear-gradient(135deg, #E4C77A 0%, #C9A24B 52%, #A07C32 100%);
+  --bg: #111C32;
+  --panel: rgba(248, 250, 252, 0.05);
+  --panel-2: #192944;
+  --text: #F8FAFC;
+  --muted: #CBD5E1;
+  --dim: #94A3B8;  /* Contraste corrigido para >= 4.5:1 */
+  /* Destaque principal alinhado à logo */
+  --gold-dark: #1E5FA3;
+  --gold: #318CE7;
+  --gold-light: #6CB4EE;
+  --wine: #192944;
+  --gradient: linear-gradient(135deg, #FCD34D 0%, #F5B51B 55%, #D99B0C 100%);
   --silver-grad: linear-gradient(180deg, #FFFFFF 0%, #E8EAED 38%, #A4A9B2 100%);
-  --line: rgba(232, 234, 237, 0.1);
-  --line-strong: rgba(232, 234, 237, 0.22);
+  --line: rgba(232, 234, 237, 0.12);
+  --line-strong: rgba(232, 234, 237, 0.24);
+  /* fonte*/
   --font: "Poppins", system-ui, -apple-system, sans-serif;
   --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Cores usadas apenas na página inicial */
-  --home-blue: #2582EC;
-  --home-amber: #FF9F10;
-  --home-yellow: #FFC710;
-  --home-grad: linear-gradient(135deg, #FFC710 0%, #FF9F10 100%);
-  --home-grad-hover: linear-gradient(135deg, #FFD447 0%, #FFB03A 100%);
+  --home-blue: #318CE7;
+  --home-amber: #F5B51B;
+  --home-yellow: #FCD34D;
+  --home-grad: linear-gradient(135deg, #FCD34D 0%, #F5B51B 100%);
+  --home-grad-hover: linear-gradient(135deg, #FDE073 0%, #F7C242 100%);
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #F8FAFC;
+    --panel: rgba(15, 23, 42, 0.04);
+    --panel-2: #FFFFFF;
+    --text: #0F172A;
+    --muted: #334155;
+    --dim: #64748B;
+    --line: rgba(15, 23, 42, 0.12);
+    --line-strong: rgba(15, 23, 42, 0.24);
+    --silver-grad: linear-gradient(180deg, #0F172A 0%, #1E293B 48%, #475569 100%);
+  }
 }
 
 *, *::before, *::after {
@@ -658,7 +673,7 @@ main { flex: 1; display: flex; flex-direction: column; }
   text-align: left;
   font-size: 1.08rem;
   font-weight: 500;
-  color: #fff;
+  color: var (var(--text));
   background: var(--panel-2);
   border: 1px solid var(--line);
   border-radius: 16px;
@@ -814,7 +829,7 @@ main { flex: 1; display: flex; flex-direction: column; }
   align-items: center;
   gap: 12px;
   padding: 0 18px;
-  background: #101012;
+  background: var(--panel-2);
   border: 1px solid var(--line);
   border-radius: 14px;
   transition: border-color 0.3s, box-shadow 0.3s;
@@ -830,12 +845,12 @@ main { flex: 1; display: flex; flex-direction: column; }
   height: 54px;
   border: 0;
   background: transparent;
-  color: #fff;
+  color: ;
   font-weight: 400;
 }
 .input-wrap input:focus { outline: none; }
 .input-wrap input::placeholder,
-.field textarea::placeholder { color: var(--dim); }
+.field textarea::placeholder { color: var(--text); }
 
 .phone-prefix {
   flex: none;
@@ -847,7 +862,7 @@ main { flex: 1; display: flex; flex-direction: column; }
 }
 .field textarea {
   padding: 16px 18px;
-  background: #101012;
+  background:var (var(--panel-2));
   border: 1px solid var(--line);
   border-radius: 14px;
   color: #fff;
@@ -890,11 +905,11 @@ main { flex: 1; display: flex; flex-direction: column; }
   align-items: center;
   justify-content: space-between;
   padding: 0 18px;
-  background: #101012;
+  background: var (var(--panel-2));
   border: 1px solid var(--line);
   border-radius: 14px;
   font-weight: 400;
-  color: #fff;
+  color: var (var(--text));
   cursor: pointer;
   transition: border-color 0.3s;
 }
@@ -904,7 +919,7 @@ main { flex: 1; display: flex; flex-direction: column; }
   inset: calc(100% + 8px) 0 auto;
   z-index: 20;
   padding: 10px;
-  background: #101012;
+  background: var(--panel-2);
   border: 1px solid var(--line-strong);
   border-radius: 18px;
   box-shadow: 0 34px 80px rgba(0, 0, 0, 0.65);
@@ -936,8 +951,8 @@ main { flex: 1; display: flex; flex-direction: column; }
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: var(--silver-grad);
-  color: #0B0B0D;
+  background: var(--line);
+  color: var(--text);
   font-weight: 800;
   font-size: 0.88rem;
 }

@@ -707,16 +707,23 @@
     const fields = { name: $("f-name"), business: $("f-business"), email: $("f-email"), phone: $("f-phone"), desc: $("f-desc") };
     const submitBtn = $("submit-btn");
 
+    // Salva os valores digitados no objeto `form` e libera/bloqueia o botão Enviar
     function validate() {
+      // 1. Copia o texto atual de cada campo da tela para o objeto `form`
       form.name = fields.name.value;
       form.business = fields.business.value;
       form.email = fields.email.value;
       form.phone = fields.phone.value;
       form.desc = fields.desc.value;
-      const ok = form.name.trim().length >= 2 &&
-        form.business.trim().length >= 2 &&
-        /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()) &&
-        form.phone.replace(/\D/g, "").length >= 10;
+
+      // 2. Testa se os 4 campos obrigatórios estão em um formato válido
+      const ok =
+        form.name.trim().length >= 2 &&                            // Nome: mínimo 2 caracteres (ignorando espaços)
+        form.business.trim().length >= 2 &&                        // Negócio: mínimo 2 caracteres (ignorando espaços)
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()) &&    // E-mail: formato algo@dominio.com (aceita Gmail, Yahoo, Outlook, etc.)
+        form.phone.replace(/\D/g, "").length >= 10;                // Telefone: remove () - e espaços; exige mínimo 10 dígitos
+
+      // 3. Se tudo estiver certo (ok = true), ativa o botão; senão, mantém bloqueado (disabled)
       submitBtn.disabled = !ok;
       return ok;
     }
