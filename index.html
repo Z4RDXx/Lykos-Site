@@ -9,7 +9,8 @@
   <link rel="icon" type="image/jpeg" href="assets/Lykos2.jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
@@ -73,9 +74,23 @@
   </main>
 
   <footer class="footer">
-    <p>© <span id="year"></span> Lykos. <span id="footer-rights"></span>
+    <p>
+      © <span id="year"></span> Lykos. <span id="footer-rights"></span>
+      · <button type="button" class="privacy-link" id="openPrivacyModal">Privacidade</button>
     </p>
   </footer>
+
+  <!-- Modal de Política de Privacidade (LGPD) -->
+  <div id="privacyModal" class="privacy-modal" hidden aria-hidden="true" role="dialog" aria-labelledby="privacyModalTitle">
+    <div class="privacy-modal-content">
+      <button type="button" class="privacy-close" id="closePrivacyModal" aria-label="Fechar política de privacidade">&times;</button>
+      <h2 id="privacyModalTitle">Política de Privacidade</h2>
+      <p><strong>1. Dados coletados:</strong> Nome, empresa, e-mail, telefone e os detalhes do projeto informados no formulário.</p>
+      <p><strong>2. Finalidade:</strong> Usamos essas informações apenas para entrar em contato e enviar a proposta comercial pelo WhatsApp.</p>
+      <p><strong>3. Armazenamento:</strong> Este site é estático e não salva seus dados em banco de dados. Eles ficam apenas na conversa do WhatsApp.</p>
+      <p><strong>4. Seus direitos:</strong> Você pode solicitar a exclusão do seu contato e da conversa a qualquer momento mandando uma mensagem no nosso WhatsApp.</p>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>

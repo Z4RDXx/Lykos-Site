@@ -4,31 +4,28 @@
    questionário em 6 etapas no mesmo ecrã, PT/EN.
    ========================================================= */
 
-// Função autoexecutável (IIFE): isola as variáveis deste arquivo para não dar conflito com outros scripts
 (function () {
-  "use strict";
-  const WHATSAPP_NUMBER = "5515935004599"; // Ativa modo estrito do JS para evitar erros silenciosos
+  "use strict"; // Ativa modo estrito do JS para evitar erros silenciosos
+  const WHATSAPP_NUMBER = "5515935004599";
 
   /* =========================================================
      BLOCO 1: ÍCONES SVG
-     Guarda o desenho interno de cada ícone usado nos cards e no formulário.
      ========================================================= */
   const ICONS = {
-    monitor: '<rect x="5" y="9" width="38" height="27" rx="3"/><path d="M5 16h38"/><circle cx="10" cy="12.5" r="1"/><circle cx="14.5" cy="12.5" r="1"/><path d="M18 43h12M24 36v7"/><path d="M14 24l5 5 10-11"/>', // Site comercial
-    phone: '<rect x="13" y="5" width="22" height="38" rx="3"/><path d="M19 12h10M19 18h10M19 24h6"/><circle cx="24" cy="35" r="3.5"/><path d="M22.5 35h3"/>', // Cardápio online
-    gear: '<circle cx="24" cy="24" r="7"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.7 10.7l4.2 4.2M33.1 33.1l4.2 4.2M37.3 10.7l-4.2 4.2M14.9 33.1l-4.2 4.2"/><circle cx="24" cy="24" r="2.2"/>', // Automação
-    users: '<circle cx="17" cy="16" r="6"/><path d="M5 40c0-6.6 5.4-12 12-12s12 5.4 12 12"/><circle cx="34" cy="14" r="4.5"/><path d="M34 21.5c5.2 0 9.5 4.3 9.5 9.5"/><path d="M31 34l3 3 6-7"/>', // CRM sob medida
-    bulb: '<path d="M24 5a13 13 0 0 1 7.5 23.6c-.9.7-1.5 1.8-1.5 3.4h-12c0-1.6-.6-2.7-1.5-3.4A13 13 0 0 1 24 5z"/><path d="M19 39h10M20.5 44h7"/>', // Ideia (etapa 4)
-    rocket: '<path d="M24 4c6 4 9 11 9 19l-9 9-9-9c0-8 3-15 9-19z"/><circle cx="24" cy="18" r="4"/><path d="M15 28l-6 8 8-2M33 28l6 8-8-2M21 38c0 3 1 5 3 7 2-2 3-4 3-7"/>', // Evoluir (etapa 4)
-    chart: '<path d="M6 42h36"/><path d="M12 42V28M22 42V18M32 42V24M42 42V10"/><path d="M10 20l10-7 9 5 11-10"/>', // Escalar (etapa 4)
-    user: '<circle cx="24" cy="15" r="7"/><path d="M8 42c0-8.8 7.2-16 16-16s16 7.2 16 16"/>', // Campo Nome
-    mail: '<rect x="5" y="10" width="38" height="28" rx="3"/><path d="M6 13l18 14 18-14"/>', // Campo E-mail
-    building: '<rect x="12" y="6" width="24" height="36" rx="2"/><path d="M19 15h4M25 15h4M19 23h4M25 23h4M19 31h4M25 31h4M20 42v-6h8v6"/>', // Campo Nome do negócio
-    send: '<path d="M42 6L6 22l14 6 6 14 16-36z"/><path d="M20 28L42 6"/>', // Botão Enviar
-    check: '<path d="M8 25l11 11L40 12"/>' // Ícone de sucesso (etapa 7)
+    monitor: '<rect x="5" y="9" width="38" height="27" rx="3"/><path d="M5 16h38"/><circle cx="10" cy="12.5" r="1"/><circle cx="14.5" cy="12.5" r="1"/><path d="M18 43h12M24 36v7"/><path d="M14 24l5 5 10-11"/>',
+    phone: '<rect x="13" y="5" width="22" height="38" rx="3"/><path d="M19 12h10M19 18h10M19 24h6"/><circle cx="24" cy="35" r="3.5"/><path d="M22.5 35h3"/>',
+    gear: '<circle cx="24" cy="24" r="7"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.7 10.7l4.2 4.2M33.1 33.1l4.2 4.2M37.3 10.7l-4.2 4.2M14.9 33.1l-4.2 4.2"/><circle cx="24" cy="24" r="2.2"/>',
+    users: '<circle cx="17" cy="16" r="6"/><path d="M5 40c0-6.6 5.4-12 12-12s12 5.4 12 12"/><circle cx="34" cy="14" r="4.5"/><path d="M34 21.5c5.2 0 9.5 4.3 9.5 9.5"/><path d="M31 34l3 3 6-7"/>',
+    bulb: '<path d="M24 5a13 13 0 0 1 7.5 23.6c-.9.7-1.5 1.8-1.5 3.4h-12c0-1.6-.6-2.7-1.5-3.4A13 13 0 0 1 24 5z"/><path d="M19 39h10M20.5 44h7"/>',
+    rocket: '<path d="M24 4c6 4 9 11 9 19l-9 9-9-9c0-8 3-15 9-19z"/><circle cx="24" cy="18" r="4"/><path d="M15 28l-6 8 8-2M33 28l6 8-8-2M21 38c0 3 1 5 3 7 2-2 3-4 3-7"/>',
+    chart: '<path d="M6 42h36"/><path d="M12 42V28M22 42V18M32 42V24M42 42V10"/><path d="M10 20l10-7 9 5 11-10"/>',
+    user: '<circle cx="24" cy="15" r="7"/><path d="M8 42c0-8.8 7.2-16 16-16s16 7.2 16 16"/>',
+    mail: '<rect x="5" y="10" width="38" height="28" rx="3"/><path d="M6 13l18 14 18-14"/>',
+    building: '<rect x="12" y="6" width="24" height="36" rx="2"/><path d="M19 15h4M25 15h4M19 23h4M25 23h4M19 31h4M25 31h4M20 42v-6h8v6"/>',
+    send: '<path d="M42 6L6 22l14 6 6 14 16-36z"/><path d="M20 28L42 6"/>',
+    check: '<path d="M8 25l11 11L40 12"/>'
   };
 
-  // Monta a tag <svg> completa usando o nome do ícone e o tamanho desejado (padrão 30px)
   function icon(name, size) {
     return '<svg viewBox="0 0 48 48" width="' + (size || 30) + '" height="' + (size || 30) +
       '" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
@@ -37,12 +34,9 @@
 
   /* =========================================================
      BLOCO 2: DICIONÁRIO DE TEXTOS (PT / EN)
-     Tudo o que aparece escrito na tela sai daqui. Se quiser mudar
-     algum título, botão, opção ou placeholder, é só editar aqui.
      ========================================================= */
   const T = {
     pt: {
-      // Cabeçalho, Hero e marquee
       tag: "soluções digitais",
       back: "Voltar",
       heroTitle: "Seu negócio forte, organizado e vendendo mais.",
@@ -54,7 +48,6 @@
       question: (x) => "Pergunta " + x + " de 6",
       rights: "Todos os direitos reservados.",
 
-      // Etapa 1 do quiz (e também usada na seção #solucoes da página inicial)
       s1Title: 'O que você <span class="text-red">precisa</span>?',
       s1Hint: "Escolha a opção que melhor descreve a sua necessidade.",
       s1: [
@@ -64,7 +57,6 @@
         { key: "crm", color: "red", icon: "users", title: "CRM sob medida", desc: "Um painel para organizar clientes, orçamentos e vendas, para nenhuma oportunidade se perder." }
       ],
 
-      // Etapa 2: integração
       s2Title: "Precisa se conectar a algum sistema que você já usa?",
       s2: [
         { key: "sim", label: "Sim, com sistemas que já uso no negócio" },
@@ -72,7 +64,6 @@
         { key: "naosei", label: "Ainda não sei, preciso de ajuda para avaliar" }
       ],
 
-      // Etapa 3: dispositivo
       s3Title: "Onde seus clientes vão usar?",
       s3: [
         { key: "celular", label: "Principalmente no celular" },
@@ -80,7 +71,6 @@
         { key: "ambos", label: "Nos dois, celular e computador" }
       ],
 
-      // Etapa 4: momento do projeto
       s4Title: "Em que ponto está o seu projeto?",
       s4: [
         { key: "ideia", tint: "purple", icon: "bulb", title: "Ainda é só uma ideia", desc: "Você sabe o que quer resolver e precisa de alguém para tirar do papel do jeito certo." },
@@ -88,7 +78,6 @@
         { key: "escalar", tint: "red", icon: "chart", title: "Já vendo e quero escalar", desc: "O negócio já vende e você precisa de estrutura para crescer sem perder o controle." }
       ],
 
-      // Etapa 5: vitrine ilustrativa
       s5Title: "Veja o que a Lykos constrói",
       s5Hint: "Imagens ilustrativas do que podemos criar para o seu negócio.",
       s5Badge: "Ilustrativo",
@@ -100,7 +89,6 @@
       ],
       s5Btn: "Avançar — última etapa",
 
-      // Etapa 6: textos e opções do formulário
       s6Title: "Para onde enviamos a proposta?",
       s6Hint: "Preencha seus dados e retornamos com uma proposta clara, sem compromisso.",
       fName: "Nome completo", fNamePh: "Como podemos te chamar?",
@@ -114,11 +102,11 @@
       fDeadline: "Prazo desejado",
       deadlines: ["1–3 meses", "3–6 meses", "6+ meses", "Flexível"],
       fDesc: "Descreva o seu projeto", fDescPh: "O que você gostaria de resolver?",
-      submit: "Enviar pedido de orçamento",
       submit: "Enviar pedido pelo WhatsApp",
+      lgpdNote: "Seus dados não ficam salvos neste site. Ao enviar, as informações seguem direto para o nosso WhatsApp apenas para elaboração do seu orçamento.",
+      privacyBtn: "Ver política de privacidade",
       direct: "Prefere começar de novo? Voltar ao início",
 
-      // Etapa 7: tela de sucesso
       successTitle: "Recebemos o seu pedido!",
       successText: "Obrigado pela confiança. Em breve entramos em contato com uma proposta clara, sem compromisso.",
       waBtn: "Abrir WhatsApp com meu pedido",
@@ -128,7 +116,6 @@
       sumStage: "Momento do projeto", sumName: "Nome", sumBusiness: "Negócio",
       again: "Voltar ao início",
 
-      // Seções da página inicial (injetadas dentro de #sections)
       sec: {
         solEyebrow: "O que fazemos", solTitle: "Soluções sob medida para o seu negócio",
         solLead: "Nada de pacote pronto. Cada projeto é desenhado para o seu negócio, do primeiro contato à venda fechada. Toque em uma solução para começar o orçamento por ela.",
@@ -150,20 +137,19 @@
           ["Execução", "A Lykos constrói a solução com você acompanhando de perto e aprovando cada detalhe."],
           ["Lançamento e cuidado", "Colocamos no ar, treinamos sua equipe e seguimos por perto para ajustar o que precisar."]
         ],
-        aboutEyebrow: "Sobre a Lykos", aboutTitle: "A alcateia que caça resultados com você",
-        about1: "Lykos vem do grego lýkos — lobo. Assim como uma alcateia, trabalhamos lado a lado com cada cliente: protegemos o seu negócio, caçamos resultados juntos e não deixamos ninguém para trás.",
-        about2: "Não vendemos peça pronta. Desenhamos a solução sob medida para a sua realidade, com estratégia, força e o cuidado de quem trata o seu negócio como parceiro — não como mais um número na fila.",
-        values: [
-          ["Força", "Soluções sólidas que aguentam o ritmo do seu negócio."],
-          ["Lealdade", "Estamos por perto antes, durante e depois do lançamento."],
-          ["Estratégia", "Cada decisão pensada para vender mais e gastar melhor."]
+        portfolioTitle: "Projetos em Destaque",
+        portfolioSub: "Soluções reais feitas para simplificar o dia a dia e gerar mais clientes.",
+        projects: [
+          { img: "assets/ilustracoes/cardapio.webp", alt: "Cardápio Digital com WhatsApp", tag: "Cardápio Digital", title: "Vilma Refeições", desc: "Cardápio interativo para celular com pedido estruturado indo direto para o WhatsApp da loja." },
+          { img: "assets/ilustracoes/crm.webp", alt: "Sistema de Prontuário Eletrônico Syscare", tag: "Sistema Web", title: "Syscare", desc: "Prontuário eletrônico completo com fluxo clínico organizado para ambulatório acadêmico." },
+          { img: "assets/ilustracoes/automacao.webp", alt: "Automação de Alertas de Estoque", tag: "Automação", title: "Controle de Estoque", desc: "Alertas automáticos por e-mail para produtos próximos do vencimento em planilhas de refrigerados." },
+          { img: "assets/ilustracoes/site.webp", alt: "Site Institucional e Landing Page", tag: "Site & Conversão", title: "Landing Pages Locais", desc: "Páginas rápidas, responsivas e integradas ao WhatsApp para prestadores de serviço e comércios." }
         ],
         ctaTitle: "Pronto para o seu negócio vender mais?",
         ctaLead: "Responda a poucas perguntas e receba uma proposta sob medida. Leva menos de 2 minutos."
       }
     },
 
-    // Versão em inglês (mesma estrutura do objeto pt acima)
     en: {
       tag: "digital solutions",
       back: "Back",
@@ -224,7 +210,9 @@
       fDeadline: "Desired timeline",
       deadlines: ["1–3 months", "3–6 months", "6+ months", "Flexible"],
       fDesc: "Describe your project", fDescPh: "What would you like to solve?",
-      submit: "Send quote request",
+      submit: "Send request via WhatsApp",
+      lgpdNote: "Your data is not stored on this website. When sent, the information goes directly to our WhatsApp solely to prepare your quote.",
+      privacyBtn: "View privacy policy",
       direct: "Prefer to start over? Back to the beginning",
       successTitle: "We received your request!",
       successText: "Thanks for your trust. We will soon get in touch with a clear proposal, no commitment.",
@@ -255,13 +243,13 @@
           ["Execution", "Lykos builds the solution with you following closely and approving every detail."],
           ["Launch and care", "We put it live, train your team and stay close to adjust whatever is needed."]
         ],
-        aboutEyebrow: "About Lykos", aboutTitle: "The pack that hunts results with you",
-        about1: "Lykos comes from the Greek lýkos — wolf. Like a pack, we work side by side with each customer: we protect your business, hunt results together and leave no one behind.",
-        about2: "We don't sell ready-made pieces. We design the solution tailored to your reality, with strategy, strength and the care of a partner — not just another number in line.",
-        values: [
-          ["Strength", "Solid solutions that keep up with your business pace."],
-          ["Loyalty", "We stay close before, during and after launch."],
-          ["Strategy", "Every decision made to sell more and spend better."]
+        portfolioTitle: "Featured Projects",
+        portfolioSub: "Real solutions built to simplify daily operations and bring in more customers.",
+        projects: [
+          { img: "assets/ilustracoes/cardapio.webp", alt: "Digital Menu with WhatsApp", tag: "Digital Menu", title: "Vilma Refeições", desc: "Interactive mobile menu sending structured orders straight to the store's WhatsApp." },
+          { img: "assets/ilustracoes/crm.webp", alt: "Syscare Electronic Medical Record System", tag: "Web System", title: "Syscare", desc: "Complete electronic medical record with organized clinical workflow for an academic clinic." },
+          { img: "assets/ilustracoes/automacao.webp", alt: "Inventory Expiration Alerts Automation", tag: "Automation", title: "Inventory Control", desc: "Automated email alerts for products nearing expiration in cold storage spreadsheets." },
+          { img: "assets/ilustracoes/site.webp", alt: "Business Website and Landing Page", tag: "Site & Conversion", title: "Local Landing Pages", desc: "Fast, responsive pages integrated with WhatsApp for service providers and local businesses." }
         ],
         ctaTitle: "Ready for your business to sell more?",
         ctaLead: "Answer a few questions and get a tailored proposal. It takes less than 2 minutes."
@@ -271,50 +259,42 @@
 
   /* =========================================================
      BLOCO 3: ESTADO DO SITE E REFERÊNCIAS DO HTML
-     Guarda o idioma atual, a etapa do quiz, as respostas do usuário
-     e os elementos principais do DOM que serão alterados.
      ========================================================= */
-  let lang = "pt"; // Idioma ativo ("pt" ou "en")
-  let step = 0; // 0 = tela inicial, 1–6 = questionário, 7 = tela de sucesso
-  const answers = {}; // Guarda as escolhas clicadas nas etapas 1 a 4
-  const form = { name: "", business: "", email: "", phone: "", employees: "", source: "", deadline: "", desc: "" }; // Guarda o que foi preenchido na etapa 6
+  let lang = "pt";
+  let step = 0;
+  let carouselInterval = null; // Guarda o timer do carrossel para evitar duplicação ao trocar idioma
+  const answers = {};
+  const form = { name: "", business: "", email: "", phone: "", employees: "", source: "", deadline: "", desc: "" };
 
-  const $ = (id) => document.getElementById(id); // Atalho para document.getElementById
+  const $ = (id) => document.getElementById(id);
   const heroEl = $("hero"), quizEl = $("quiz"), bodyEl = $("quiz-body"), backBtn = $("back-btn"), sectionsEl = $("sections");
 
-  // Retorna o objeto de textos do idioma ativo (T.pt ou T.en)
-  function t() {  return T[lang];}
+  function t() { return T[lang]; }
 
-
-  // Escapa caracteres especiais HTML para evitar quebra de layout ou XSS ao inserir texto dinâmico
   function esc(s) {
     return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
 
   /* =========================================================
      BLOCO 4: TEXTOS FIXOS E IDIOMA
-     Atualiza o HTML estático (cabeçalho, hero, rodapé, marquee)
-     toda vez que o site carrega ou quando o usuário troca PT/EN.
      ========================================================= */
   function applyStatic() {
     const d = t();
-    document.documentElement.lang = lang === "pt" ? "pt-BR" : "en"; // Altera atributo lang do <html>
-    $("brand-tag").textContent = d.tag; // Texto abaixo da logo
-    $("back-label").textContent = d.back; // Texto do botão Voltar
-    $("hero-title").textContent = d.heroTitle; // Título principal do hero
-    $("hero-subtitle").textContent = d.heroSub; // Subtítulo do hero
-    $("start-btn").textContent = d.cta; // Texto do botão principal do hero
-    $("proof-line").innerHTML = d.proof; // Frase de prova social (usa innerHTML por causa do <strong>)
-    $("quiz-slogan").textContent = d.slogan; // Slogan no topo do questionário
-    $("footer-rights").textContent = d.rights; // Direitos autorais no rodapé
+    document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+    $("brand-tag").textContent = d.tag;
+    $("back-label").textContent = d.back;
+    $("hero-title").textContent = d.heroTitle;
+    $("hero-subtitle").textContent = d.heroSub;
+    $("start-btn").textContent = d.cta;
+    $("proof-line").innerHTML = d.proof;
+    $("quiz-slogan").textContent = d.slogan;
+    $("footer-rights").textContent = d.rights;
 
-    // Duplica os segmentos para o efeito de marquee contínuo no CSS
     const items = d.segments.concat(d.segments);
     $("marquee-track").innerHTML = items.map((s) => "<span>" + esc(s) + "</span>").join("");
 
-    renderSections(); // Recria as seções institucionais (#sections) no idioma atual
+    renderSections();
 
-    // Atualiza o estado visual (borda ativa) e aria-pressed dos botões de bandeira PT/EN
     document.querySelectorAll(".lang__btn").forEach((b) => {
       const active = b.dataset.lang === lang;
       b.classList.toggle("is-active", active);
@@ -324,10 +304,7 @@
 
   /* =========================================================
      BLOCO 5: SEÇÕES DA PÁGINA INICIAL (#sections)
-     Monta o HTML das seções Soluções, Para Quem, Como Funciona,
-     Sobre a Lykos e CTA final.
      ========================================================= */
-  // Helper que gera o cabeçalho padrão (eyebrow + título + texto introdutório) das seções
   function sectionHead(eyebrow, title, lead) {
     return '<div class="section__head reveal"><p class="eyebrow">' + esc(eyebrow) + "</p>" +
       '<h2 class="section__title">' + esc(title) + "</h2>" +
@@ -337,7 +314,7 @@
   function renderSections() {
     const d = t(), sec = d.sec;
     sectionsEl.innerHTML =
-      // Seção #solucoes: cards clicáveis que já pulam direto para a etapa 2
+      // Seção #solucoes
       '<section class="section" id="solucoes"><div class="container">' +
         sectionHead(sec.solEyebrow, sec.solTitle, sec.solLead) +
         '<div class="cards-2x2 cards-2x2--section">' + d.s1.map((o) =>
@@ -348,40 +325,51 @@
           "</button>").join("") + "</div>" +
       "</div></section>" +
 
-      // Seção #para-quem: grade de segmentos de clientes
+      // Seção #para-quem
       '<section class="section section--alt" id="para-quem"><div class="container">' +
         sectionHead(sec.whoEyebrow, sec.whoTitle, sec.whoLead) +
         '<div class="segments">' + sec.who.map((w) =>
           '<article class="segment reveal"><h3>' + esc(w[0]) + "</h3><p>" + esc(w[1]) + "</p></article>").join("") + "</div>" +
       "</div></section>" +
 
-      // Seção #como-funciona: 4 passos numerados
+      // Seção #como-funciona
       '<section class="section" id="como-funciona"><div class="container">' +
         sectionHead(sec.howEyebrow, sec.howTitle, sec.howLead) +
         '<div class="steps">' + sec.how.map((w, i) =>
           '<article class="step reveal"><span class="step__num">0' + (i + 1) + "</span><h3>" + esc(w[0]) + "</h3><p>" + esc(w[1]) + "</p></article>").join("") + "</div>" +
       "</div></section>" +
 
-      // Seção #sobre: imagem da logo (Lykos2.jpeg) + texto institucional + valores
-      '<section class="section section--alt" id="sobre"><div class="container about">' +
-        '<div class="about__visual reveal"><img src="assets/Lykos2.jpeg" alt="" class="about__logo" width="420" height="160"></div>' +
-        '<div class="about__content reveal"><p class="eyebrow">' + esc(sec.aboutEyebrow) + "</p>" +
-          '<h2 class="section__title section__title--left">' + esc(sec.aboutTitle) + "</h2>" +
-          '<p class="about__text">' + esc(sec.about1) + "</p>" +
-          '<p class="about__text">' + esc(sec.about2) + "</p>" +
-          '<div class="values">' + sec.values.map((v) =>
-            '<div class="value"><strong>' + esc(v[0]) + "</strong><span>" + esc(v[1]) + "</span></div>").join("") + "</div>" +
+      // Seção #portfolio: logo (Lykos2.jpeg) + carrossel automático de projetos
+      '<section class="section section--alt" id="portfolio" aria-labelledby="portfolio-title"><div class="container">' +
+        '<div class="portfolio-header reveal">' +
+          '<img src="assets/Lykos2.jpeg" alt="Logo Lykos" class="portfolio-logo" loading="lazy">' +
+          '<h2 class="section__title" id="portfolio-title">' + esc(sec.portfolioTitle) + "</h2>" +
+          '<p class="portfolio-sub">' + esc(sec.portfolioSub) + "</p>" +
+        "</div>" +
+        '<div class="carousel-wrapper reveal" id="portfolioCarousel">' +
+          '<button type="button" class="carousel-btn prev" id="carouselPrev" aria-label="Projeto anterior">&#10094;</button>' +
+          '<div class="carousel-track" id="carouselTrack">' +
+            sec.projects.map((p) =>
+              '<article class="project-card">' +
+                '<div class="project-thumb"><img src="' + p.img + '" alt="' + esc(p.alt) + '" loading="lazy"></div>' +
+                '<div class="project-info">' +
+                  '<span class="project-tag">' + esc(p.tag) + "</span>" +
+                  "<h3>" + esc(p.title) + "</h3>" +
+                  "<p>" + esc(p.desc) + "</p>" +
+                "</div>" +
+              "</article>").join("") +
+          "</div>" +
+          '<button type="button" class="carousel-btn next" id="carouselNext" aria-label="Próximo projeto">&#10095;</button>' +
         "</div>" +
       "</div></section>" +
 
-      // Faixa final de chamada para ação (leva para a etapa 1 do quiz)
+      // Faixa final de chamada para ação
       '<section class="section"><div class="container"><div class="cta-band reveal">' +
         '<h2 class="section__title">' + esc(sec.ctaTitle) + "</h2>" +
         '<p class="section__lead">' + esc(sec.ctaLead) + "</p>" +
         '<button type="button" class="btn-cta" data-start="1">' + esc(d.cta) + "</button>" +
       "</div></div></section>";
 
-    // Clique em um card de #solucoes salva o serviço e já avança para a pergunta 2
     sectionsEl.querySelectorAll("[data-service]").forEach((el) => {
       el.addEventListener("click", () => {
         answers.service = el.dataset.service;
@@ -389,32 +377,86 @@
       });
     });
 
-    // Clique no botão da faixa final inicia o quiz na pergunta 1
     sectionsEl.querySelectorAll("[data-start]").forEach((el) => {
       el.addEventListener("click", () => goTo(1));
     });
 
-    initReveal(); // Ativa a animação de aparecer ao rolar a página
+    initCarousel();
+    initReveal();
+  }
+
+  /* =========================================================
+     BLOCO 5.1: CARROSSEL AUTOMÁTICO DO PORTFÓLIO
+     ========================================================= */
+  function initCarousel() {
+    if (carouselInterval) {
+      clearInterval(carouselInterval);
+      carouselInterval = null;
+    }
+
+    const track = $("carouselTrack");
+    const prevBtn = $("carouselPrev");
+    const nextBtn = $("carouselNext");
+    const wrapper = $("portfolioCarousel");
+
+    if (!track || !prevBtn || !nextBtn || !wrapper) return;
+
+    const getStep = () => {
+      const card = track.querySelector(".project-card");
+      return card ? card.offsetWidth + 20 : 300;
+    };
+
+    const scrollNext = () => {
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      if (track.scrollLeft >= maxScroll - 5) {
+        track.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        track.scrollBy({ left: getStep(), behavior: "smooth" });
+      }
+    };
+
+    prevBtn.addEventListener("click", () => {
+      track.scrollBy({ left: -getStep(), behavior: "smooth" });
+    });
+
+    nextBtn.addEventListener("click", scrollNext);
+
+    const startAuto = () => {
+      if (carouselInterval) clearInterval(carouselInterval);
+      carouselInterval = setInterval(scrollNext, 3500);
+    };
+
+    const pauseAuto = () => {
+      if (carouselInterval) {
+        clearInterval(carouselInterval);
+        carouselInterval = null;
+      }
+    };
+
+    wrapper.addEventListener("mouseenter", pauseAuto);
+    wrapper.addEventListener("mouseleave", startAuto);
+    wrapper.addEventListener("touchstart", pauseAuto, { passive: true });
+    wrapper.addEventListener("touchend", startAuto, { passive: true });
+
+    startAuto();
   }
 
   /* =========================================================
      BLOCO 6: ANIMAÇÃO DE APARECER NO SCROLL (.reveal)
-     Observa os elementos com classe .reveal e adiciona .is-visible
-     quando entram na tela, disparando a transição do CSS.
      ========================================================= */
   let revealObserver = null;
   function initReveal() {
     const els = sectionsEl.querySelectorAll(".reveal:not(.is-visible)");
     if (!("IntersectionObserver" in window)) {
-      els.forEach((el) => el.classList.add("is-visible")); // Fallback para navegadores antigos
+      els.forEach((el) => el.classList.add("is-visible"));
       return;
     }
     if (!revealObserver) {
       revealObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible"); // Torna o elemento visível
-            revealObserver.unobserve(entry.target); // Para de observar depois que já apareceu
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
           }
         });
       }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
@@ -424,26 +466,23 @@
 
   /* =========================================================
      BLOCO 7: NAVEGAÇÃO ENTRE TELA INICIAL E QUIZ
-     Esconde/mostra #hero, #sections, #quiz e o botão #back-btn,
-     além de atualizar a barra de progresso e os pontinhos.
      ========================================================= */
   function showHero() {
     step = 0;
-    heroEl.hidden = false; // Mostra o hero
-    sectionsEl.hidden = false; // Mostra as seções abaixo do hero
-    quizEl.hidden = true; // Esconde o quiz
-    backBtn.hidden = true; // Esconde o botão Voltar
-    window.scrollTo({ top: 0 }); // Sobe a tela para o topo
+    heroEl.hidden = false;
+    sectionsEl.hidden = false;
+    quizEl.hidden = true;
+    backBtn.hidden = true;
+    window.scrollTo({ top: 0 });
   }
 
   function renderProgress() {
-    const shown = Math.min(step, 6); // Limita o contador visual em 6 mesmo na tela de sucesso (step 7)
-    const pct = Math.round((shown / 6) * 100); // Calcula a porcentagem da barra
-    $("progress-label").textContent = t().question(shown); // Atualiza "Pergunta X de 6"
-    $("progress-pct").textContent = pct + "%"; // Atualiza "XX%"
-    $("progress-fill").style.width = pct + "%"; // Altera largura da barra preenchida
+    const shown = Math.min(step, 6);
+    const pct = Math.round((shown / 6) * 100);
+    $("progress-label").textContent = t().question(shown);
+    $("progress-pct").textContent = pct + "%";
+    $("progress-fill").style.width = pct + "%";
 
-    // Monta os 6 pontinhos indicadores (concluído, atual ou futuro)
     let dots = "";
     for (let i = 1; i <= 6; i++) {
       dots += '<span class="dot' + (i < shown ? " is-done" : i === shown ? " is-current" : "") + '"></span>';
@@ -453,16 +492,15 @@
 
   function goTo(next) {
     step = next;
-    heroEl.hidden = true; // Esconde o hero
-    sectionsEl.hidden = true; // Esconde as seções institucionais
-    quizEl.hidden = false; // Mostra o quiz
-    backBtn.hidden = step === 7; // Esconde o botão Voltar na tela de sucesso
-    renderProgress(); // Atualiza barra e contador
-    renderStep(); // Renderiza o conteúdo da etapa atual
-    window.scrollTo({ top: 0 }); // Sobe a tela para o topo
+    heroEl.hidden = true;
+    sectionsEl.hidden = true;
+    quizEl.hidden = false;
+    backBtn.hidden = step === 7;
+    renderProgress();
+    renderStep();
+    window.scrollTo({ top: 0 });
   }
 
-  // Salva a escolha do usuário, aplica destaque visual (.is-picked) e avança após 190ms
   function choose(field, key, el) {
     answers[field] = key;
     if (el) el.classList.add("is-picked");
@@ -471,7 +509,6 @@
 
   /* =========================================================
      BLOCO 8: RENDERIZAÇÃO DAS ETAPAS 1 A 5 DO QUIZ
-     Desenha dentro de #quiz-body o conteúdo correspondente ao `step`.
      ========================================================= */
   function stepHead(title, hint) {
     return '<h2 class="quiz__title">' + title + "</h2>" +
@@ -481,7 +518,6 @@
   function renderStep() {
     const d = t();
 
-    // Etapa 1: 4 cards em grade 2x2 (o que você precisa?)
     if (step === 1) {
       bodyEl.innerHTML = stepHead(d.s1Title, d.s1Hint) +
         '<div class="cards-2x2">' + d.s1.map((o) =>
@@ -495,7 +531,6 @@
       return;
     }
 
-    // Etapas 2 e 3: lista de opções em linhas (integração e dispositivo)
     if (step === 2 || step === 3) {
       const isTwo = step === 2;
       const opts = isTwo ? d.s2 : d.s3;
@@ -507,7 +542,6 @@
       return;
     }
 
-    // Etapa 4: 3 cards em coluna (em que ponto está o projeto?)
     if (step === 4) {
       bodyEl.innerHTML = stepHead(d.s4Title) +
         '<div class="cards-3">' + d.s4.map((o) =>
@@ -521,7 +555,6 @@
       return;
     }
 
-    // Etapa 5: vitrine com 4 imagens ilustrativas e botão de avançar
     if (step === 5) {
       bodyEl.innerHTML = stepHead(d.s5Title, d.s5Hint) +
         '<div class="showcase">' + d.s5.map((o) =>
@@ -536,13 +569,11 @@
       return;
     }
 
-    // Etapa 6: chama a montagem do formulário
     if (step === 6) {
       renderForm();
       return;
     }
 
-    // Etapa 7: chama a tela de sucesso com o resumo
     if (step === 7) {
       renderSuccess();
     }
@@ -550,8 +581,6 @@
 
   /* =========================================================
      BLOCO 9: FORMULÁRIO (ETAPA 6), VALIDAÇÃO E MÁSCARA
-     Gera os campos, botões em pílula, dropdown customizado,
-     máscara de telefone BR e libera/bloqueia o botão Enviar.
      ========================================================= */
   function pillGroup(field, options) {
     return '<div class="pills" data-field="' + field + '">' + options.map((o) =>
@@ -560,28 +589,28 @@
   }
 
   function buildWhatsAppUrl() {
-  const d = t();
-  const lines = [
-    d.waHeader,
-    "",
-    "*" + d.sumService + ":* " + labelOf(d.s1, answers.service),
-    "*" + d.sumIntegration + ":* " + labelOf(d.s2, answers.integration, "label"),
-    "*" + d.sumDevice + ":* " + labelOf(d.s3, answers.device, "label"),
-    "*" + d.sumStage + ":* " + labelOf(d.s4, answers.stage),
-    "",
-    "*" + d.fName + ":* " + form.name.trim(),
-    "*" + d.fBusiness + ":* " + form.business.trim(),
-    "*" + d.fEmail + ":* " + form.email.trim(),
-    "*" + d.fPhone + ":* " + form.phone.trim()
-  ];
+    const d = t();
+    const lines = [
+      d.waHeader,
+      "",
+      "*" + d.sumService + ":* " + labelOf(d.s1, answers.service),
+      "*" + d.sumIntegration + ":* " + labelOf(d.s2, answers.integration, "label"),
+      "*" + d.sumDevice + ":* " + labelOf(d.s3, answers.device, "label"),
+      "*" + d.sumStage + ":* " + labelOf(d.s4, answers.stage),
+      "",
+      "*" + d.fName + ":* " + form.name.trim(),
+      "*" + d.fBusiness + ":* " + form.business.trim(),
+      "*" + d.fEmail + ":* " + form.email.trim(),
+      "*" + d.fPhone + ":* " + form.phone.trim()
+    ];
 
-  if (form.employees) lines.push("*" + d.fEmployees + ":* " + form.employees);
-  if (form.source) lines.push("*" + d.fSource + ":* " + form.source);
-  if (form.deadline) lines.push("*" + d.fDeadline + ":* " + form.deadline);
-  if (form.desc.trim()) lines.push("", "*" + d.fDesc + ":*\n" + form.desc.trim());
+    if (form.employees) lines.push("*" + d.fEmployees + ":* " + form.employees);
+    if (form.source) lines.push("*" + d.fSource + ":* " + form.source);
+    if (form.deadline) lines.push("*" + d.fDeadline + ":* " + form.deadline);
+    if (form.desc.trim()) lines.push("", "*" + d.fDesc + ":*\n" + form.desc.trim());
 
-  return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
-}
+    return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
+  }
 
   function renderForm() {
     const d = t();
@@ -615,13 +644,13 @@
         '<label class="field"><span>' + esc(d.fDesc) + ' <small>' + esc(d.optional) + "</small></span>" +
           '<textarea id="f-desc" rows="4" placeholder="' + esc(d.fDescPh) + '">' + esc(form.desc) + "</textarea></label>" +
         '<button type="submit" class="btn-submit" id="submit-btn" disabled>' + icon("send", 20) + esc(d.submit) + "</button>" +
+        '<p class="lgpd-note">' + esc(d.lgpdNote) + ' <button type="button" class="privacy-link" id="openPrivacyModal">' + esc(d.privacyBtn) + ".</button></p>" +
         '<button type="button" class="direct-link" id="direct-link">' + esc(d.direct) + "</button>" +
       "</form>";
 
     const fields = { name: $("f-name"), business: $("f-business"), email: $("f-email"), phone: $("f-phone"), desc: $("f-desc") };
     const submitBtn = $("submit-btn");
 
-    // Salva os valores digitados no objeto `form` e só ativa o botão Enviar se nome, negócio, e-mail e telefone forem válidos
     function validate() {
       form.name = fields.name.value;
       form.business = fields.business.value;
@@ -632,14 +661,12 @@
         form.business.trim().length >= 2 &&
         /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()) &&
         form.phone.replace(/\D/g, "").length >= 10;
-      submitBtn.disabled = !ok; // Ativa ou desativa o botão #submit-btn
+      submitBtn.disabled = !ok;
       return ok;
     }
 
-    // Dispara a validação a cada letra digitada em qualquer campo
     Object.values(fields).forEach((el) => el.addEventListener("input", validate));
 
-    // Formata o telefone automaticamente no padrão (XX) XXXXX-XXXX
     fields.phone.addEventListener("input", () => {
       let v = fields.phone.value.replace(/\D/g, "").slice(0, 11);
       if (v.length > 6) v = "(" + v.slice(0, 2) + ") " + v.slice(2, 7) + "-" + v.slice(7);
@@ -649,7 +676,6 @@
       validate();
     });
 
-    // Clique nas pílulas (funcionários e prazo): salva a escolha e alterna a classe .is-selected
     bodyEl.querySelectorAll(".pills").forEach((group) => {
       group.querySelectorAll(".pill").forEach((pill) => {
         pill.addEventListener("click", () => {
@@ -659,7 +685,6 @@
       });
     });
 
-    // Abre e fecha o dropdown "Como nos conheceu?" e atualiza o texto selecionado
     const sourceBtn = $("source-btn"), sourcePanel = $("source-panel");
     sourceBtn.addEventListener("click", () => {
       const open = sourcePanel.hidden;
@@ -675,23 +700,19 @@
       });
     });
 
-    // Link abaixo do botão para limpar tudo e voltar ao início
     $("direct-link").addEventListener("click", resetAll);
 
-    // Ao enviar o formulário, impede o recarregamento da página e vai para a tela de sucesso (step 7)
     $("quote-form").addEventListener("submit", (e) => {
       e.preventDefault();
       if (!validate()) return;
       goTo(7);
     });
 
-    validate(); // Já checa o estado inicial (caso o usuário tenha voltado da etapa 7 ou trocado idioma)
+    validate();
   }
 
   /* =========================================================
      BLOCO 10: TELA DE SUCESSO (ETAPA 7) E RESET
-     Traduz as chaves salvas em `answers` para texto legível
-     e exibe o resumo final do pedido.
      ========================================================= */
   function labelOf(list, key, field) {
     const found = list.find((o) => o.key === key);
@@ -714,16 +735,15 @@
         '<span class="success__check">' + icon("check", 38) + "</span>" +
         '<h2 class="quiz__title">' + esc(d.successTitle) + "</h2>" +
         '<p class="quiz__hint">' + esc(d.successText) + "</p>" +
-        '<a class="btn-cta" href="' + waUrl + '" target="_blank" rel="noopener noreferrer">' + esc(d.waBtn) + '</a>' +
+        '<a class="btn-cta" href="' + waUrl + '" target="_blank" rel="noopener noreferrer">' + esc(d.waBtn) + "</a>" +
         '<div class="summary"><h3>' + esc(d.summaryTitle) + "</h3>" +
-          rows.map((r) => '<p><span>' + esc(r[0]) + "</span><strong>" + esc(r[1]) + "</strong></p>").join("") +
+          rows.map((r) => "<p><span>" + esc(r[0]) + "</span><strong>" + esc(r[1]) + "</strong></p>").join("") +
         "</div>" +
         '<button type="button" class="btn-cta" id="again-btn">' + esc(d.again) + "</button>" +
       "</div>";
     $("again-btn").addEventListener("click", resetAll);
   }
 
-  // Limpa todas as respostas e campos do formulário e volta para a página inicial
   function resetAll() {
     Object.keys(answers).forEach((k) => delete answers[k]);
     Object.keys(form).forEach((k) => { form[k] = ""; });
@@ -731,31 +751,50 @@
   }
 
   /* =========================================================
-     BLOCO 11: EVENTOS GLOBAIS E INICIALIZAÇÃO
-     Liga os cliques do topo/hero e executa a primeira renderização
-     assim que a página abre.
+     BLOCO 11: EVENTOS GLOBAIS, MODAL LGPD E INICIALIZAÇÃO
      ========================================================= */
-  $("start-btn").addEventListener("click", () => goTo(1)); // Botão CTA do hero abre a pergunta 1
+  $("start-btn").addEventListener("click", () => goTo(1));
   backBtn.addEventListener("click", () => {
-    if (step <= 1) showHero(); // Se estiver na pergunta 1, volta para o hero
-    else goTo(step - 1); // Senão, volta uma etapa
+    if (step <= 1) showHero();
+    else goTo(step - 1);
   });
   $("brand").addEventListener("click", (e) => {
     e.preventDefault();
-    resetAll(); // Clicar na logo reseta e volta para o início
+    resetAll();
   });
 
-  // Troca de idioma nos botões de bandeira PT/EN
+  // Delegação de eventos para o Modal de Política de Privacidade (funciona mesmo após re-renderizar o formulário)
+  document.addEventListener("click", (e) => {
+    const modal = $("privacyModal");
+    if (!modal) return;
+
+    if (e.target.id === "openPrivacyModal") {
+      modal.hidden = false;
+      modal.setAttribute("aria-hidden", "false");
+    } else if (e.target.id === "closePrivacyModal" || e.target === modal) {
+      modal.hidden = true;
+      modal.setAttribute("aria-hidden", "true");
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    const modal = $("privacyModal");
+    if (e.key === "Escape" && modal && !modal.hidden) {
+      modal.hidden = true;
+      modal.setAttribute("aria-hidden", "true");
+    }
+  });
+
   document.querySelectorAll(".lang__btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      if (lang === btn.dataset.lang) return; // Ignora se já estiver no idioma clicado
+      if (lang === btn.dataset.lang) return;
       lang = btn.dataset.lang;
-      applyStatic(); // Atualiza textos fixos e #sections
-      if (step >= 1) { renderProgress(); renderStep(); } // Se estiver no quiz, atualiza a etapa aberta também
+      applyStatic();
+      if (step >= 1) { renderProgress(); renderStep(); }
     });
   });
 
-  $("year").textContent = new Date().getFullYear(); // Preenche o ano atual no rodapé
-  applyStatic(); // Carrega os textos iniciais em PT
-  showHero(); // Garante que a página abra na tela inicial
+  $("year").textContent = new Date().getFullYear();
+  applyStatic();
+  showHero();
 })();
