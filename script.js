@@ -137,13 +137,41 @@
           ["Execução", "A Lykos constrói a solução com você acompanhando de perto e aprovando cada detalhe."],
           ["Lançamento e cuidado", "Colocamos no ar, treinamos sua equipe e seguimos por perto para ajustar o que precisar."]
         ],
-        portfolioTitle: "Projetos em Destaque",
-        portfolioSub: "Soluções reais feitas para simplificar o dia a dia e gerar mais clientes.",
+
+        /* =========================================================
+           PORTFÓLIO (TEXTOS DA SEÇÃO E LISTA DE PROJETOS — PT)
+           Tudo o que aparece na seção #portfolio sai daqui.
+           ========================================================= */
+        portfolioTitle: "Projetos em Destaque", // Título principal
+        portfolioSub: "Soluções reais feitas para simplificar o dia a dia e gerar mais clientes.", // Subtítulo abaixo do título
         projects: [
-          { img: "assets/ilustracoes/cardapio.webp", alt: "Cardápio Digital com WhatsApp", tag: "Cardápio Digital", title: "Vilma Refeições", desc: "Cardápio interativo para celular com pedido estruturado indo direto para o WhatsApp da loja." },
-          { img: "assets/ilustracoes/crm.webp", alt: "Sistema de Prontuário Eletrônico Syscare", tag: "Sistema Web", title: "Syscare", desc: "Prontuário eletrônico completo com fluxo clínico organizado para ambulatório acadêmico." },
-          { img: "assets/ilustracoes/automacao.webp", alt: "Automação de Alertas de Estoque", tag: "Automação", title: "Controle de Estoque", desc: "Alertas automáticos por e-mail para produtos próximos do vencimento em planilhas de refrigerados." },
-          { img: "assets/ilustracoes/site.webp", alt: "Site Institucional e Landing Page", tag: "Site & Conversão", title: "Landing Pages Locais", desc: "Páginas rápidas, responsivas e integradas ao WhatsApp para prestadores de serviço e comércios." }
+          // --- Card 1 ---
+          { img: "assets/ilustracoes/cardapio.webp", 
+            alt: "Cardápio Digital com WhatsApp", 
+            tag: "Cardápio Digital", 
+            title: "Vilma Refeições", 
+            desc: "Cardápio interativo para celular com pedido estruturado indo direto para o WhatsApp da loja." },
+          
+            // --- Card 2 ---
+            { img: "assets/ilustracoes/crm.webp", 
+            alt: "Sistema de Prontuário Eletrônico Syscare", 
+            tag: "Sistema Web", 
+            title: "Syscare", 
+            desc: "Prontuário eletrônico completo com fluxo clínico organizado para ambulatório acadêmico." },
+         
+         // --- Card 3 ---
+            { img: "assets/ilustracoes/automacao.webp", 
+            alt: "Automação de Alertas de Estoque", 
+            tag: "Automação", 
+            title: "Controle de Estoque", 
+            desc: "Alertas automáticos por e-mail para produtos próximos do vencimento em planilhas de refrigerados." },
+         
+          // --- Card 4 ---    
+            { img: "assets/ilustracoes/site.webp", 
+            alt: "Site Institucional e Landing Page", 
+            tag: "Site & Conversão", 
+            title: "Landing Pages Locais", 
+            desc: "Páginas rápidas, responsivas e integradas ao WhatsApp para prestadores de serviço e comércios." }
         ],
         ctaTitle: "Pronto para o seu negócio vender mais?",
         ctaLead: "Responda a poucas perguntas e receba uma proposta sob medida. Leva menos de 2 minutos."
@@ -243,13 +271,41 @@
           ["Execution", "Lykos builds the solution with you following closely and approving every detail."],
           ["Launch and care", "We put it live, train your team and stay close to adjust whatever is needed."]
         ],
+
+        /* =========================================================
+           PORTFOLIO (SECTION TEXTS & PROJECT LIST — EN)
+           Espelho em inglês dos mesmos cards acima.
+           ========================================================= */
         portfolioTitle: "Featured Projects",
         portfolioSub: "Real solutions built to simplify daily operations and bring in more customers.",
         projects: [
-          { img: "assets/ilustracoes/cardapio.webp", alt: "Digital Menu with WhatsApp", tag: "Digital Menu", title: "Vilma Refeições", desc: "Interactive mobile menu sending structured orders straight to the store's WhatsApp." },
-          { img: "assets/ilustracoes/crm.webp", alt: "Syscare Electronic Medical Record System", tag: "Web System", title: "Syscare", desc: "Complete electronic medical record with organized clinical workflow for an academic clinic." },
-          { img: "assets/ilustracoes/automacao.webp", alt: "Inventory Expiration Alerts Automation", tag: "Automation", title: "Inventory Control", desc: "Automated email alerts for products nearing expiration in cold storage spreadsheets." },
-          { img: "assets/ilustracoes/site.webp", alt: "Business Website and Landing Page", tag: "Site & Conversion", title: "Local Landing Pages", desc: "Fast, responsive pages integrated with WhatsApp for service providers and local businesses." }
+          // --- Card 1 ---
+          { img: "assets/ilustracoes/cardapio.webp", 
+            alt: "Digital Menu with WhatsApp", 
+            tag: "Digital Menu", 
+            title: "Vilma Refeições", 
+            desc: "Interactive mobile menu sending structured orders straight to the store's WhatsApp." },
+          
+          // --- Card 2 ---
+            { img: "assets/ilustracoes/crm.webp", 
+            alt: "Syscare Electronic Medical Record System", 
+            tag: "Web System", 
+            title: "Syscare", 
+            desc: "Complete electronic medical record with organized clinical workflow for an academic clinic." },
+          
+          // --- Card 3 ---
+            { img: "assets/ilustracoes/automacao.webp", 
+            alt: "Inventory Expiration Alerts Automation", 
+            tag: "Automation", 
+            title: "Inventory Control", 
+            desc: "Automated email alerts for products nearing expiration in cold storage spreadsheets." },
+          
+          // --- Card 4 ---
+            { img: "assets/ilustracoes/site.webp", 
+            alt: "Business Website and Landing Page", 
+            tag: "Site & Conversion", 
+            title: "Local Landing Pages", 
+            desc: "Fast, responsive pages integrated with WhatsApp for service providers and local businesses." }
         ],
         ctaTitle: "Ready for your business to sell more?",
         ctaLead: "Answer a few questions and get a tailored proposal. It takes less than 2 minutes."
